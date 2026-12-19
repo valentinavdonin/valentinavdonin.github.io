@@ -4,7 +4,7 @@ function paintTheme(mode) {
   document.documentElement.dataset.theme = mode;
   try { localStorage.setItem(themeKey, mode); } catch (e) {}
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = mode === "light" ? "#f7f4ee" : "#141516";
+  if (meta) meta.content = mode === "light" ? "#f7f7f5" : "#16171a";
   document.querySelectorAll("[data-theme-set]").forEach(function (button) {
     button.setAttribute("aria-pressed", String(button.getAttribute("data-theme-set") === mode));
   });
