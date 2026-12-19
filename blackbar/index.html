@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191a1c">
+  <meta name="description" content="Open any PDF or image on your own device, cover any part of the page, and save a flat copy.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://app.merryshipmas.com blob: data:; script-src 'self' https://app.merryshipmas.com 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; img-src 'self' data: blob:; font-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Blackbar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff784f' rx='6'/%3E%3Cpath d='M6 8h20v4H6zm0 6h15v4H6zm0 6h20v4H6z' fill='%23151719'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/ui.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <script src="https://app.merryshipmas.com/u.js" data-project="4845bec5-ab6d-4017-8ad4-9c52348fea61" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <input hidden type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp">
+  <header id="top">
+    <div class="topgroup">
+      <div class="brand"><span class="logo"><i></i><i></i><i></i></span><h1>Blackbar</h1></div>
+      <span class="divider"></span>
+      <button id="open" class="btn muted" title="Open a file (Ctrl+O)" aria-label="Open file"><i data-i="FolderOpen"></i><span>Open file</span></button>
+    </div>
+    <div class="identity" id="identity" hidden>
+      <span id="filetype"></span><span id="filename"></span>
+      <span class="badge" id="sampletag" hidden>Sample</span>
+      <button class="tool tiny" id="closefile" title="Close document" aria-label="Close document"><i data-i="X"></i></button>
+    </div>
+    <div class="topgroup actions">
+      <button class="tool hideCompact" id="help" aria-label="Help and shortcuts" title="Help and shortcuts (?)"><i data-i="CircleHelp"></i></button>
+      <span class="divider hideCompact"></span>
+      <button class="btn border" id="copy" title="Copy current page as a PNG (Ctrl+Shift+C)" aria-label="Copy image"><i data-i="Copy"></i><span>Copy image</span></button>
+      <button class="btn accent" id="export" title="Export redacted copy (Ctrl+S)"><i data-i="Download"></i><span>Export</span></button>
+    </div>
+  </header>
+  <main>
+    <div class="editor">
+      <nav class="toolrow" id="toolrow" aria-label="Editing tools">
+        <div class="group">
+          <button class="tool" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><i data-i="Undo2"></i></button>
+          <button class="tool" id="redo" aria-label="Redo" title="Redo (Ctrl+Y)"><i data-i="Redo2"></i></button>
+        </div>
+        <div class="group main-tools">
+          <button class="tool mode" data-mode="select" title="Select, move or resize (V)" aria-label="Select" aria-pressed="false"><i data-i="MousePointer2"></i><span>Select</span></button>
+          <button class="tool mode" data-mode="draw" title="Draw a redaction (R)" aria-label="Redact" aria-pressed="true"><i data-i="RectangleHorizontal"></i><span>Redact</span></button>
+          <button class="tool mode" data-mode="pan" title="Pan (H or hold Space)" aria-label="Pan" aria-pressed="false"><i data-i="Hand"></i><span>Pan</span></button>
+        </div>
+        <div class="group">
+          <button class="tool" id="preview" title="Preview final pixels (P)" aria-label="Preview" aria-pressed="false"><i data-i="Eye"></i><span>Preview</span></button>
+          <button class="tool compact" id="inspect" aria-label="Review matches and redactions" title="Review"><i data-i="PanelRight"></i></button>
+        </div>
+      </nav>
+      <div class="viewport" id="viewport" role="region" aria-label="Document canvas">
+        <div id="surface" hidden>
+          <canvas id="page" aria-label="Working document"></canvas>
+          <div id="marks"></div>
+        </div>
+        <div id="empty" hidden>
+          <div class="sheeticon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h2>Drop a file here</h2>
+          <p>PDF, PNG, JPEG or WebP up to 50 MB</p>
+          <div class="group"><button id="choose" class="btn accent">Open file</button><button class="btn border" id="sample">Try a sample</button></div>
+          <p class="hint">Finds emails, cards, addresses and names. Paste an image with Ctrl+V.</p>
+        </div>
+        <div id="previewflag" hidden><i data-i="Eye"></i>Export preview<button id="endpreview">Back to editing</button></div>
+        <div id="selection" hidden>
+          <span id="size"></span>
+          <button id="expandline" title="Expand to the full text line" aria-label="Expand to the full text line"><i data-i="AlignHorizontalSpaceAround"></i></button>
+          <button id="applypages" title="Apply this area to every page" aria-label="Apply this area to every page"><i data-i="CopyPlus"></i></button>
+          <button id="remove" title="Delete selected area (Del)" aria-label="Delete selected area"><i data-i="Trash2"></i></button>
+        </div>
+      </div>
+      <div id="strip" hidden role="tablist" aria-label="Pages"></div>
+      <footer id="bottom">
+        <div class="group" id="pages">
+          <button class="tool" id="previous" aria-label="Previous page" title="Previous page"><i data-i="ChevronLeft"></i></button>
+          <span class="label">Page</span><input id="pagenum" inputmode="numeric" aria-label="Page number" maxlength="2" value="1"><span class="label" id="total">of 1</span>
+          <button class="tool" id="next" aria-label="Next page" title="Next page"><i data-i="ChevronRight"></i></button>
+        </div>
+        <div id="zoom" class="group">
+          <button class="tool" id="minus" aria-label="Zoom out" title="Zoom out (-)"><i data-i="Minus"></i></button>
+          <button class="tool mono" id="scale" title="Set zoom to 100%">100%</button>
+          <button class="tool" id="plus" aria-label="Zoom in" title="Zoom in (+)"><i data-i="Plus"></i></button>
+          <span class="divider"></span>
+          <button class="tool" id="fit" title="Fit page (0)" aria-label="Fit page"><i data-i="Scan"></i><span>Fit</span></button>
+        </div>
+        <span id="dimensions" class="mono"></span>
+      </footer>
+    </div>
+    <button id="backdrop" hidden aria-label="Close inspector"></button>
+    <aside id="inspector" aria-label="Inspector">
+      <div class="sidehead">
+        <h2>Inspector</h2>
+        <button id="hide" class="tool compact" title="Close inspector" aria-label="Close inspector"><i data-i="X"></i></button>
+        <span id="sidepage" class="mono"></span>
+      </div>
+      <div class="inscroll">
+        <section class="search-panel">
+          <div class="inputbox">
+            <i data-i="Search"></i><input id="find" type="search" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Find text in this document" aria-label="Find text in this document">
+            <kbd>Ctrl F</kbd>
+          </div>
+          <div class="scangroup">
+            <button id="scan" class="btn border" title="Read every page that does not have text yet"><i data-i="ScanText"></i><span>Read document</span></button>
+            <label class="ocr-language" title="Text recognition language">
+              <select id="lang" aria-label="Text recognition language"><option value="eng">EN</option><option value="spa">ES</option><option value="rus">RU</option><option value="eng+spa">EN + ES</option><option value="eng+rus" selected>EN + RU</option></select>
+              <i data-i="ChevronDown"></i>
+            </label>
+          </div>
+          <p id="method" class="hint"></p>
+        </section>
+        <section class="matches">
+          <div class="section-head"><h3 id="matchheading">Suggestions</h3><span class="qty" id="matchcount">0</span></div>
+          <div id="matchlist" class="list"></div>
+          <button class="btn soft" id="applyall" hidden><i data-i="CheckCheck"></i><span>Redact all</span></button>
+          <button class="btn soft" id="coverrest" hidden><i data-i="Layers"></i><span>Cover the rest</span></button>
+          <p id="matchnote" class="hint"></p>
+        </section>
+        <section class="applied">
+          <div class="section-head"><h3>Redactions</h3><span class="qty" id="barcount">0</span><button id="clear" class="text-btn" hidden>Clear</button></div>
+          <div id="barlist" class="list"></div>
+          <p class="hint" id="barnote"></p>
+        </section>
+      </div>
+      <div class="local"><i data-i="LockKeyhole"></i><span>Files stay on this device</span><button class="tool" id="keys" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><i data-i="Keyboard"></i></button></div>
+    </aside>
+  </main>
+  <div id="drop" hidden><i data-i="FolderOpen"></i>Drop a PDF or image to open</div>
+  <dialog id="dialog" aria-labelledby="heading">
+    <form id="form">
+      <div class="dialogtitle"><h2 id="heading"></h2><button type="button" class="tool" id="x" aria-label="Close"><i data-i="X"></i></button></div>
+      <div id="body"></div>
+      <div id="choices"><button type="button" class="btn border" id="cancel">Cancel</button><button type="submit" class="btn accent" id="accept">Continue</button></div>
+    </form>
+  </dialog>
+  <div id="progress" hidden role="status"><div><strong id="task">Opening file…</strong><progress id="amount" max="1"></progress><button id="abort" class="text-btn" hidden>Cancel</button></div></div>
+  <div id="toast" hidden role="status"></div>
+  <noscript>Blackbar needs JavaScript to display files.</noscript>
+</body>
+</html>
