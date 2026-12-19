@@ -48,8 +48,9 @@ svg{display:block;width:18px;height:18px;stroke-width:1.75;flex:none}
 .topgroup{gap:12px}
 .actions{justify-content:flex-end;gap:10px}
 .divider{height:20px;width:1px;background:var(--border);margin:0 4px;flex-shrink:0}
-.logo{display:flex;width:26px;height:26px;flex:none}
-.logo svg{width:26px;height:26px}
+.logo{display:flex;flex-direction:column;justify-content:center;gap:3px;width:26px;height:26px;padding-inline:5px;border-radius:6px;background:var(--accent);flex:none}
+.logo i{height:3px;border-radius:.5px;background:#1a0d08}
+.logo i:nth-child(2){width:72%}
 .brand{gap:9px}
 h1{font-size:16px;font-weight:640;letter-spacing:-.04em}
 h2{font-size:15px;letter-spacing:-.03em;font-weight:620}
