@@ -103,8 +103,10 @@
         <section class="search-panel">
           <div class="inputbox">
             <i data-i="Search"></i><input id="find" type="search" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Find text in this document" aria-label="Find text in this document">
+            <button type="button" id="vkey" class="tool" aria-pressed="false" aria-label="On-screen keyboard" title="On-screen keyboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
             <kbd>Ctrl F</kbd>
           </div>
+          <div id="vboard" hidden></div>
           <div class="scangroup">
             <button id="scan" class="btn border" title="Read every page that does not have text yet"><i data-i="ScanText"></i><span>Read document</span></button>
             <label class="ocr-language" title="Text recognition language">
@@ -141,5 +143,6 @@
   <div id="progress" hidden role="status"><div><strong id="task">Opening file…</strong><progress id="amount" max="1"></progress><button id="abort" class="text-btn" hidden>Cancel</button></div></div>
   <div id="toast" hidden role="status"></div>
   <noscript>Blackbar needs JavaScript to display files.</noscript>
+  <script src="keys.js"></script>
 </body>
 </html>
