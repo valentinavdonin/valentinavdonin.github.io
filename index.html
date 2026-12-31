@@ -12,8 +12,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Валентин Авдонин — Frontend &amp; Backend разработчик</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="app.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -22,6 +22,10 @@
         <img class="brand-avatar" src="avatar.png" alt="Валентин Авдонин" width="28" height="28">
         <span data-i18n="brand_name">Валентин Авдонин</span>
       </a>
+      <div class="role-switch" role="navigation" aria-label="Раздел портфолио">
+        <span class="role-item active" aria-current="page">Dev</span>
+        <a class="role-item" href="https://devops-1.localhost.cc/">DevOps</a>
+      </div>
       <nav class="nav" aria-label="Навигация">
         <a href="#services" data-i18n="nav_services">Чем помогаю</a>
         <a href="#projects" data-i18n="nav_projects">Проекты</a>
@@ -305,7 +309,7 @@ PASS: curl exit code preserved (exit=22)</pre>
   </main>
 
   <footer class="foot wrap">
-    <span>© 2026 <span data-i18n="footer_name">Валентин Авдонин</span> · <span class="mono">fullstack.localhost.cc</span></span>
+    <span>© 2026 <span data-i18n="footer_name">Валентин Авдонин</span> · <span class="mono">fullstack.localhost.cc</span> ↔ <a class="foot-link mono" href="https://devops-1.localhost.cc/">devops-1.localhost.cc</a></span>
     <span class="mono foot-hints" data-i18n="footer_note">T — тема · L — язык</span>
   </footer>
 </body>
