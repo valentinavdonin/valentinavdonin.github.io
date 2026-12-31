@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="Valentin Avdonin — Full-Stack Developer (Frontend & Backend). Web apps, APIs, browser tooling, and Linux utilities.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Valentin Avdonin — Full-Stack Developer (Frontend &amp; Backend)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Valentin Avdonin home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>valentinavdonin</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#achievements" data-i18n="nav_achievements">Achievements</a>
+        <a href="#stack" data-i18n="nav_stack">Stack</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="controls">
+        <button id="lang-toggle" class="chip-btn" type="button" aria-label="Switch language">RU</button>
+        <button id="theme-toggle" class="chip-btn" type="button" aria-label="Switch color theme" data-i18n="theme_light">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <p class="eyebrow" data-i18n="hero_eyebrow">Full-Stack Developer · Frontend &amp; Backend</p>
+      <h1 data-i18n="hero_title">Valentin Avdonin</h1>
+      <p class="lead" data-i18n="hero_lead">
+        I build responsive web applications, client-side browser tools, reliable backend APIs, and lightweight Linux utilities.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener" data-i18n="cta_blackbar">Open Blackbar</a>
+        <a class="btn" href="https://github.com/valentinavdonin" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://t.me/valentin_06" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn" href="https://github.com/qwertqaze102-prog/devops-portfolio-hub" target="_blank" rel="noopener" data-i18n="cta_infra">Infra / SRE Profile</a>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2 data-i18n="projects_title">Selected Projects</h2>
+        <span class="meta">github.com/valentinavdonin</span>
+      </div>
+      <div class="grid two">
+        <article class="card highlight">
+          <div class="card-top">
+            <h3>Blackbar</h3>
+            <span class="badge live" data-i18n="badge_live">Live · Frontend</span>
+          </div>
+          <p data-i18n="blackbar_desc">
+            Client-side PDF and image redaction tool running directly in the browser. Includes local WASM OCR (eng/rus/spa), text search with an EN/RU on-screen keyboard, dark/light themes, and flat raster export so removed text cannot be recovered underneath.
+          </p>
+          <div class="tags">
+            <span>JavaScript</span><span>ES Modules</span><span>pdf.js</span><span>pdf-lib</span><span>tesseract.js</span><span>WASM</span>
+          </div>
+          <div class="card-links">
+            <a href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener" data-i18n="link_app">Launch App ↗</a>
+            <a href="https://github.com/valentinavdonin/blackbar" target="_blank" rel="noopener" data-i18n="link_source">Source ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>devpulse-ui</h3>
+            <span class="badge" data-i18n="badge_fe">Frontend</span>
+          </div>
+          <p data-i18n="devpulse_desc">
+            React 18 + TypeScript + Vite Kanban task board with live search, project and priority filters, EN/RU toggle, dark/light theme, localStorage demo mode, and optional taskboard-api integration.
+          </p>
+          <div class="tags">
+            <span>React</span><span>TypeScript</span><span>Vite</span><span>Unit Tests</span><span>MIT</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/valentinavdonin/devpulse-ui" target="_blank" rel="noopener" data-i18n="link_source">Source ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>taskboard-api</h3>
+            <span class="badge" data-i18n="badge_be">Backend API</span>
+          </div>
+          <p data-i18n="taskboard_desc">
+            FastAPI + SQLAlchemy 2.0 + Pydantic v2 REST API for projects and tasks. Includes filtering, search, pagination, /healthz &amp; /readyz, X-Request-ID middleware, pytest suite, Docker Compose with PostgreSQL 16, and CI.
+          </p>
+          <div class="tags">
+            <span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>Docker</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/valentinavdonin/taskboard-api" target="_blank" rel="noopener" data-i18n="link_source">Source ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>test-monitor</h3>
+            <span class="badge" data-i18n="badge_backend">Backend · Systems</span>
+          </div>
+          <p data-i18n="monitor_desc">
+            Lightweight Linux process monitor built with Bash, systemd oneshot/timer, and logrotate. Detects restarts safely via /proc/&lt;pid&gt;/stat starttime + boot_id, updates state atomically, preserves real curl exit codes, and ships with automated tests and CI.
+          </p>
+          <div class="tags">
+            <span>Bash</span><span>systemd</span><span>Linux</span><span>logrotate</span><span>ShellCheck</span><span>MIT</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/valentinavdonin/test-monitor" target="_blank" rel="noopener" data-i18n="link_source">Source ↗</a>
+            <a href="https://github.com/valentinavdonin/test-monitor/blob/main/README.ru.md" target="_blank" rel="noopener">README (RU) ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <div class="section-head">
+        <h2 data-i18n="ach_title">Achievements &amp; Events</h2>
+      </div>
+      <div class="grid two">
+        <article class="card compact">
+          <div class="card-top">
+            <h3>Merry Shipmas 2026 — Open Build</h3>
+            <span class="badge live" data-i18n="badge_shipped">Shipped</span>
+          </div>
+          <p data-i18n="ach_shipmas">
+            Built and shipped Blackbar, a privacy-first browser PDF/image redactor with bundled WASM OCR models for English, Russian, and Spanish.
+          </p>
+        </article>
+        <article class="card compact">
+          <div class="card-top">
+            <h3 data-i18n="ach_infra_title">Separate DevOps &amp; SRE Track</h3>
+            <span class="badge">14 repos</span>
+          </div>
+          <p data-i18n="ach_infra_desc">
+            Kubernetes blueprints, Terraform AWS modules, observability suites, and CI/CD templates are maintained separately on qwertqaze102-prog.
+          </p>
+          <div class="card-links">
+            <a href="https://github.com/qwertqaze102-prog/devops-portfolio-hub" target="_blank" rel="noopener">devops-portfolio-hub ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack" class="section">
+      <div class="section-head">
+        <h2 data-i18n="stack_title">Tech Stack</h2>
+      </div>
+      <div class="grid three">
+        <article class="card compact">
+          <h3 data-i18n="stack_fe">Frontend</h3>
+          <div class="stack-list">
+            <span>TypeScript</span><span>JavaScript</span><span>React</span><span>HTML5</span><span>CSS3</span><span>Canvas</span><span>Web Workers</span><span>WASM</span>
+          </div>
+        </article>
+        <article class="card compact">
+          <h3 data-i18n="stack_be">Backend &amp; Data</h3>
+          <div class="stack-list">
+            <span>Node.js</span><span>Python</span><span>REST API</span><span>PostgreSQL</span><span>SQLite</span><span>Redis</span><span>Nginx</span>
+          </div>
+        </article>
+        <article class="card compact">
+          <h3 data-i18n="stack_ops">Runtime &amp; Tooling</h3>
+          <div class="stack-list">
+            <span>Linux</span><span>Docker</span><span>systemd</span><span>Bash</span><span>Git</span><span>GitHub Actions</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-head">
+        <h2 data-i18n="contact_title">Contact</h2>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="https://github.com/valentinavdonin" target="_blank" rel="noopener">
+          <span class="label">GitHub</span>
+          <strong>@valentinavdonin</strong>
+        </a>
+        <a class="contact-card" href="https://t.me/valentin_06" target="_blank" rel="noopener">
+          <span class="label">Telegram</span>
+          <strong>@valentin_06</strong>
+        </a>
+        <a class="contact-card" href="mailto:valentinavdonin531@gmail.com">
+          <span class="label">Email</span>
+          <strong>valentinavdonin531@gmail.com</strong>
+        </a>
+        <a class="contact-card" href="mailto:vavdonin.84@mail.ru">
+          <span class="label">Email (Alt)</span>
+          <strong>vavdonin.84@mail.ru</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Valentin Avdonin</span>
+      <span class="footer-links">
+        <a href="https://github.com/valentinavdonin" target="_blank" rel="noopener">valentinavdonin</a>
+        <span>·</span>
+        <a href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener">blackbar</a>
+        <span>·</span>
+        <a href="https://github.com/qwertqaze102-prog/devops-portfolio-hub" target="_blank" rel="noopener">devops-portfolio-hub</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
