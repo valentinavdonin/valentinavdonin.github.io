@@ -13,8 +13,8 @@
   <meta property="og:description" content="Веб-приложения, REST API, клиентские инструменты и Linux-утилиты." />
   <meta property="og:url" content="https://fullstack.localhost.cc/" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
-  <link rel="stylesheet" href="./styles.css?v=9" />
-  <script src="./app.js?v=9" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=10" />
+  <script src="./app.js?v=10" defer></script>
 </head>
 <body>
   <!-- Fixed top bar -->
@@ -98,8 +98,8 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-accent" href="#projects" data-i18n="ctaProjects">Смотреть работы</a>
-            <a class="btn btn-ghost" href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener">Blackbar <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-            <a class="btn btn-ghost" href="./devpulse/" target="_blank" rel="noopener">DevPulse <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            <a class="btn btn-ghost" href="./devpulse/" target="_blank" rel="noopener">DevPulse Demo <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            <a class="btn btn-ghost" href="https://github.com/valentinavdonin/taskboard-api" target="_blank" rel="noopener">taskboard-api <svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
           </div>
           <div class="hero-sublinks">
             <a href="https://github.com/valentinavdonin" target="_blank" rel="noopener">github.com/valentinavdonin</a>
@@ -145,11 +145,11 @@
 
           <div class="stat-item">
             <span class="stat-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </span>
             <div>
-              <strong>2</strong>
-              <span data-i18n="statApps">живых веб-приложения</span>
+              <strong>22</strong>
+              <span data-i18n="statTests">автотеста в проектах</span>
             </div>
           </div>
 
@@ -243,8 +243,8 @@
             <ul class="stack-list">
               <li>TypeScript (strict), JavaScript (ES2023)</li>
               <li>React 18, Vite 6, HTML5, CSS3</li>
-              <li>Canvas, Web Workers, WebAssembly</li>
-              <li>pdf.js, pdf-lib, tesseract.js</li>
+              <li>REST API, localStorage, i18n (RU/EN)</li>
+              <li>Vitest, адаптивная вёрстка, Canvas</li>
             </ul>
           </article>
 
@@ -283,26 +283,8 @@
 
         <div class="projects-layout">
           <div class="project-rows" id="projectRows">
-            <article class="project-row active" data-id="blackbar" data-category="frontend" tabindex="0">
+            <article class="project-row active" data-id="devpulse" data-category="frontend" tabindex="0">
               <span class="row-num">01</span>
-              <div class="row-content">
-                <div class="row-title-line">
-                  <h3>Blackbar — OCR и редактирование PDF</h3>
-                  <span class="row-tag">JS · WASM</span>
-                </div>
-                <p data-i18n="pBlackbar">
-                  Браузерное закрашивание PDF и изображений без загрузки файла на сервер. Встроенный OCR (RU/EN/ES), экранная клавиатура, темы и экспорт в плоский растр. Merry Shipmas 2026.
-                </p>
-                <div class="row-links">
-                  <a class="row-action primary" href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener" data-i18n="openLive">Открыть ↗</a>
-                  <a class="row-action" href="https://github.com/valentinavdonin/blackbar" target="_blank" rel="noopener" data-i18n="source">Код</a>
-                  <button class="row-action copy-inline" type="button" data-copy="git clone https://github.com/valentinavdonin/blackbar.git">git clone</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-row" data-id="devpulse" data-category="frontend" tabindex="0">
-              <span class="row-num">02</span>
               <div class="row-content">
                 <div class="row-title-line">
                   <h3>DevPulse UI — канбан-доска задач</h3>
@@ -320,7 +302,7 @@
             </article>
 
             <article class="project-row" data-id="taskboard" data-category="backend" tabindex="0">
-              <span class="row-num">03</span>
+              <span class="row-num">02</span>
               <div class="row-content">
                 <div class="row-title-line">
                   <h3>Taskboard API — FastAPI + PostgreSQL</h3>
@@ -337,7 +319,7 @@
             </article>
 
             <article class="project-row" data-id="monitor" data-category="cli" tabindex="0">
-              <span class="row-num">04</span>
+              <span class="row-num">03</span>
               <div class="row-content">
                 <div class="row-title-line">
                   <h3>test-monitor — мониторинг Linux-процесса</h3>
@@ -359,17 +341,17 @@
             <div class="preview-frame" id="previewFrame">
               <div class="preview-chrome">
                 <span class="pdot"></span><span class="pdot"></span><span class="pdot"></span>
-                <span class="preview-url" id="previewUrl">valentinavdonin.github.io/blackbar</span>
+                <span class="preview-url" id="previewUrl">fullstack.localhost.cc/devpulse</span>
               </div>
               <div class="preview-stage" id="previewStage">
-                <img id="previewImg" src="./assets/blackbar.jpg" alt="Blackbar live app screenshot" />
+                <img id="previewImg" src="./assets/devpulse.jpg" alt="DevPulse UI Kanban screenshot" />
                 <div class="preview-code" id="previewCode" hidden>
                   <pre><code id="previewCodeText"></code></pre>
                 </div>
               </div>
               <div class="preview-meta">
-                <span id="previewStack">pdf.js · pdf-lib · tesseract.js · MIT</span>
-                <a id="previewLink" href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener" aria-label="Open project"><svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+                <span id="previewStack">React 18 · TypeScript · Vite 6 · MIT</span>
+                <a id="previewLink" href="./devpulse/" target="_blank" rel="noopener" aria-label="Open project"><svg class="ico-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
               </div>
             </div>
           </aside>
@@ -391,8 +373,9 @@
 
         <div class="wf-grid">
           <article class="wf-card">
-            <h3 data-i18n="wf1Title">От идеи<br />до рабочего демо</h3>
             <div class="wf-panel">
+              <span class="wf-step">01</span>
+              <h3 data-i18n="wf1Title">От идеи до рабочего демо</h3>
               <p class="wf-sub" data-i18n="wf1Sub">MVP / Новый сервис / Веб-инструмент</p>
               <span class="wf-label" data-i18n="wfApproach">КАК ВЫГЛЯДИТ</span>
               <p data-i18n="wf1Body">
@@ -404,8 +387,9 @@
           </article>
 
           <article class="wf-card">
-            <h3 data-i18n="wf2Title">Доработка<br />и стабилизация</h3>
             <div class="wf-panel">
+              <span class="wf-step">02</span>
+              <h3 data-i18n="wf2Title">Доработка и стабилизация</h3>
               <p class="wf-sub" data-i18n="wf2Sub">Багфиксы / Рефакторинг / Интеграции</p>
               <span class="wf-label" data-i18n="wfApproach">КАК ВЫГЛЯДИТ</span>
               <p data-i18n="wf2Body">

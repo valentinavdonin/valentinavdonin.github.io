@@ -46,7 +46,7 @@
   --display: "Montserrat", "Segoe UI", "Segoe UI Symbol", system-ui, -apple-system, sans-serif;
   --sans: "Inter", "Segoe UI", "Segoe UI Symbol", system-ui, -apple-system, sans-serif;
   --mono: "Consolas", "Segoe UI Symbol", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --container: 1140px;
+  --container: 1060px;
   color-scheme: dark;
 }
 
@@ -379,21 +379,23 @@ button {
   border-bottom: 0;
 }
 
-/* Left-edge giant vertical rotated watermark */
+/* Left-edge vertical rotated watermark — centered uniformly per section */
 .watermark {
   position: absolute;
-  left: -24px;
-  bottom: 24px;
+  left: 22px;
+  top: 50%;
   font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(78px, 9.5vw, 132px);
-  line-height: 0.9;
-  color: rgba(255, 255, 255, 0.045);
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.06);
   writing-mode: vertical-rl;
-  transform: rotate(180deg);
+  transform: translateY(-50%) rotate(180deg);
+  text-transform: uppercase;
+  white-space: nowrap;
   user-select: none;
   pointer-events: none;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.14em;
   z-index: 1;
 }
 
@@ -982,35 +984,44 @@ button {
   border-bottom-color: var(--accent);
 }
 
-/* Workflow overlapping cobalt panels */
+/* Workflow aligned cobalt panels */
 .wf-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px;
-  align-items: start;
+  gap: 28px;
+  align-items: stretch;
 }
 
-.wf-card:nth-child(2) {
-  margin-top: 48px;
-}
-
-.wf-card h3 {
-  position: relative;
-  z-index: 2;
-  margin: 0 0 -18px 24px;
-  font-family: var(--display);
-  font-size: clamp(28px, 3.2vw, 40px);
-  font-weight: 700;
-  line-height: 1.1;
-  color: #ffffff;
+.wf-card {
+  display: flex;
 }
 
 .wf-panel {
-  position: relative;
-  z-index: 1;
-  padding: 46px 34px 36px;
-  background: var(--accent-panel);
-  border-radius: 2px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 34px 34px;
+  background: linear-gradient(160deg, rgba(93, 118, 232, 0.78) 0%, rgba(76, 98, 206, 0.68) 100%);
+  border-top: 3px solid #96abff;
+  border-radius: 4px;
+  color: #ffffff;
+}
+
+.wf-step {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 12px;
+}
+
+.wf-panel h3 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.18;
   color: #ffffff;
 }
 
@@ -1023,16 +1034,19 @@ button {
 
 .wf-label {
   display: block;
-  margin: 20px 0 8px;
+  margin: 18px 0 6px;
   font-family: var(--display);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.86);
 }
 
-.wf-panel p:last-child {
-  margin-bottom: 0;
+.wf-panel p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.96);
 }
 
 /* Code & API terminal */
@@ -1272,6 +1286,12 @@ button {
 }
 
 /* Responsive */
+@media (max-width: 1180px) {
+  .watermark {
+    display: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .topbar-contact {
     display: none;
@@ -1318,9 +1338,6 @@ button {
   }
   .wf-grid {
     grid-template-columns: 1fr;
-  }
-  .wf-card:nth-child(2) {
-    margin-top: 0;
   }
 }
 

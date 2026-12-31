@@ -51,13 +51,6 @@
   };
 
   var PREVIEWS = {
-    blackbar: {
-      url: "valentinavdonin.github.io/blackbar",
-      href: "https://valentinavdonin.github.io/blackbar/",
-      stack: "pdf.js · pdf-lib · tesseract.js · MIT",
-      img: "./assets/blackbar.jpg",
-      alt: "Blackbar screenshot"
-    },
     devpulse: {
       url: "fullstack.localhost.cc/devpulse",
       href: "./devpulse/",
@@ -122,7 +115,7 @@
       aboutCaps: "ВАЛЕНТИН АВДОНИН · РАЗРАБОТЧИК",
       aboutP1: "Собираю проекты целиком — от интерфейса в браузере до API, схемы базы данных, Docker-контейнера и тестов. Делаю ставку на понятную архитектуру, строгую типизацию и минимум лишних зависимостей.",
       statRepos: "публичных репозиториев",
-      statApps: "живых веб-приложения",
+      statTests: "автотеста в проектах",
       statAch: "достижения GitHub",
       wmServices: "направления",
       servA: "Что",
@@ -153,13 +146,13 @@
       wmWorkflow: "процесс",
       wfA: "Как",
       wfB: "работаю",
-      wf1Title: "От идеи\nдо рабочего демо",
+      wf1Title: "От идеи до рабочего демо",
       wf1Sub: "MVP / Новый сервис / Веб-инструмент",
       wfApproach: "КАК ВЫГЛЯДИТ",
       wf1Body: "Фиксируем задачу и минимум нужных экранов/эндпоинтов. Собираю рабочий прототип в браузере, добавляю API и схему БД, покрываю критичные места тестами.",
       wfOutput: "НА ВЫХОДЕ",
       wf1Out: "Чистый репозиторий, Dockerfile / Compose, понятный README и живое демо.",
-      wf2Title: "Доработка\nи стабилизация",
+      wf2Title: "Доработка и стабилизация",
       wf2Sub: "Багфиксы / Рефакторинг / Интеграции",
       wf2Body: "Разбираю узкие места и баги по факту — логи, код выхода, граничные случаи. Чищу типизацию и зависимости, добавляю проверки в CI.",
       wfInfra: "ИНФРАСТРУКТУРА",
@@ -194,7 +187,7 @@
       aboutCaps: "VALENTIN AVDONIN · DEVELOPER",
       aboutP1: "I build projects end to end — from browser UI down to the API, database schema, Docker container, and tests. Focused on clear architecture, strict typing, and minimal dependencies.",
       statRepos: "public repositories",
-      statApps: "live web apps",
+      statTests: "automated tests across repos",
       statAch: "GitHub achievements",
       wmServices: "focus",
       servA: "What",
@@ -225,13 +218,13 @@
       wmWorkflow: "process",
       wfA: "How",
       wfB: "I work",
-      wf1Title: "From idea\nto working demo",
+      wf1Title: "From idea to working demo",
       wf1Sub: "MVP / New service / Web tool",
       wfApproach: "PROCESS",
       wf1Body: "Define the core problem and minimal screens or endpoints. Ship a working browser prototype, add the API and DB schema, and cover critical paths with tests.",
       wfOutput: "DELIVERABLES",
       wf1Out: "Clean repository, Dockerfile / Compose, concise README, and a live demo.",
-      wf2Title: "Fixes &\nstabilization",
+      wf2Title: "Fixes & stabilization",
       wf2Sub: "Debugging / Refactoring / Integrations",
       wf2Body: "Track down real failure modes — logs, exit codes, edge cases. Tighten types and dependencies, and wire checks into CI.",
       wfInfra: "INFRASTRUCTURE",
@@ -279,7 +272,7 @@
   }
 
   function showPreview(id) {
-    var data = PREVIEWS[id] || PREVIEWS.blackbar;
+    var data = PREVIEWS[id] || PREVIEWS.devpulse;
     document.getElementById("previewUrl").textContent = data.url;
     document.getElementById("previewStack").textContent = data.stack;
     document.getElementById("previewLink").setAttribute("href", data.href);
@@ -430,5 +423,5 @@
 
   applyLang();
   renderSnippet();
-  showPreview("blackbar");
+  showPreview("devpulse");
 })();
