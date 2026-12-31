@@ -15,12 +15,13 @@
       open_app: "Открыть",
       source_code: "Код",
       notes_link: "Описание",
-      stack_heading: "Инструменты",
-      ops_label: "Среда",
+      stack_heading: "Стек",
       infra_prefix: "Инфраструктурные и DevOps-проекты вынесены на отдельный профиль — ",
       links_heading: "Связь",
       footer_copy: "© 2026 Валентин Авдонин",
-      footer_note: "Без трекеров и внешних CDN"
+      hint_theme: "тема",
+      hint_lang: "язык",
+      copied: "скопировано"
     },
     en: {
       name: "Valentin Avdonin",
@@ -37,18 +38,20 @@
       open_app: "Live",
       source_code: "Code",
       notes_link: "README (RU)",
-      stack_heading: "Tools",
-      ops_label: "Runtime",
+      stack_heading: "Stack",
       infra_prefix: "Infrastructure and DevOps work lives on a separate profile — ",
       links_heading: "Contact",
       footer_copy: "© 2026 Valentin Avdonin",
-      footer_note: "No trackers, no external CDNs"
+      hint_theme: "theme",
+      hint_lang: "lang",
+      copied: "copied"
     }
   };
 
   var langBtn = document.getElementById("lang-toggle");
   var themeBtn = document.getElementById("theme-toggle");
   var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var clockEl = document.getElementById("local-clock");
 
   function load(key, fallback) {
     try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
@@ -66,7 +69,7 @@
 
   function renderTheme() {
     document.documentElement.dataset.theme = theme;
-    if (metaTheme) metaTheme.content = theme === "dark" ? "#0f1115" : "#fafafa";
+    if (metaTheme) metaTheme.content = theme === "dark" ? "#0e1014" : "#fafafa";
     if (themeBtn) themeBtn.textContent = theme === "dark" ? copy[lang].theme_light : copy[lang].theme_dark;
     save("va-theme-v2", theme);
   }
@@ -94,6 +97,54 @@
     save("va-lang-v2", lang);
   }
 
+  function updateClock() {
+    if (!clockEl) return;
+    try {
+      var now = new Date();
+      var hhmm = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Yekaterinburg",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).format(now);
+      clockEl.textContent = hhmm + " UTC+5";
+    } catch (e) {
+      clockEl.textContent = "UTC+5";
+    }
+  }
+
+  function copyText(text, btn) {
+    if (!btn) return;
+    var original = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = original;
+    var finish = function () {
+      btn.textContent = copy[lang].copied + " ✓";
+      btn.classList.add("copied");
+      setTimeout(function () {
+        btn.textContent = btn.dataset.origLabel;
+        btn.classList.remove("copied");
+      }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(finish, function () {});
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); finish(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      copyText(btn.getAttribute("data-copy"), btn);
+    });
+  });
+
   if (langBtn) {
     langBtn.addEventListener("click", function () {
       lang = lang === "ru" ? "en" : "ru";
@@ -108,5 +159,21 @@
     });
   }
 
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    var key = e.key.toLowerCase();
+    if (key === "t") {
+      theme = theme === "light" ? "dark" : "light";
+      renderTheme();
+    } else if (key === "l") {
+      lang = lang === "ru" ? "en" : "ru";
+      renderLang();
+    }
+  });
+
   renderLang();
+  updateClock();
+  setInterval(updateClock, 30000);
 })();

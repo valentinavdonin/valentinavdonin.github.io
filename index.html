@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://valentinavdonin.github.io/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>Valentin Avdonin</title>
+  <title>Valentin Avdonin — ~/dev</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -21,8 +21,16 @@
       <div class="who">
         <img class="avatar" src="avatar.png" alt="Valentin Avdonin" width="44" height="44">
         <div>
-          <h1 data-i18n="name">Валентин Авдонин</h1>
-          <p class="role" data-i18n="role">Frontend &amp; Backend разработчик</p>
+          <div class="name-row">
+            <h1 data-i18n="name">Валентин Авдонин</h1>
+            <span class="handle">~/valentin</span>
+          </div>
+          <p class="role">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="role">Frontend &amp; Backend разработчик</span>
+            <span class="clock-sep" aria-hidden="true">·</span>
+            <span id="local-clock" class="clock" aria-label="Local time UTC+5">UTC+5</span>
+          </p>
         </div>
       </div>
       <div class="toggles">
@@ -42,14 +50,14 @@
         </p>
       </section>
 
-      <section class="block" aria-labelledby="work-heading">
-        <h2 id="work-heading" data-i18n="work_heading">Проекты</h2>
+      <section id="projects" class="block" aria-labelledby="work-heading">
+        <h2 id="work-heading"><span class="idx">01</span><span data-i18n="work_heading">Проекты</span></h2>
 
         <ul class="rows">
           <li>
             <div class="row-head">
               <a class="row-title" href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener">Blackbar</a>
-              <span class="row-meta">2026 · JS, WASM</span>
+              <span class="row-meta"><span class="lang-dot js" aria-hidden="true"></span>JS, WASM · 2026</span>
             </div>
             <p class="row-desc" data-i18n="blackbar_desc">
               Закрашивание PDF и картинок прямо в браузере без загрузки файла на сервер. Встроенный OCR (RU/EN/ES), поиск и экспорт в плоскую картинку. Сделано для Merry Shipmas 2026.
@@ -57,39 +65,42 @@
             <div class="row-links">
               <a href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener" data-i18n="open_app">Открыть</a>
               <a href="https://github.com/valentinavdonin/blackbar" target="_blank" rel="noopener" data-i18n="source_code">Код</a>
+              <button class="clone-btn" type="button" data-copy="git clone https://github.com/valentinavdonin/blackbar.git">git clone</button>
             </div>
           </li>
 
           <li>
             <div class="row-head">
               <a class="row-title" href="https://github.com/valentinavdonin/devpulse-ui" target="_blank" rel="noopener">devpulse-ui</a>
-              <span class="row-meta">2026 · React, TS</span>
+              <span class="row-meta"><span class="lang-dot ts" aria-hidden="true"></span>React, TS · 2026</span>
             </div>
             <p class="row-desc" data-i18n="devpulse_desc">
               Канбан-доска задач на React 18 и TypeScript: поиск, фильтры по проектам и приоритетам, RU/EN, тёмная и светлая темы. Работает автономно в localStorage или в паре с taskboard-api.
             </p>
             <div class="row-links">
               <a href="https://github.com/valentinavdonin/devpulse-ui" target="_blank" rel="noopener" data-i18n="source_code">Код</a>
+              <button class="clone-btn" type="button" data-copy="git clone https://github.com/valentinavdonin/devpulse-ui.git">git clone</button>
             </div>
           </li>
 
           <li>
             <div class="row-head">
               <a class="row-title" href="https://github.com/valentinavdonin/taskboard-api" target="_blank" rel="noopener">taskboard-api</a>
-              <span class="row-meta">2026 · FastAPI, SQL</span>
+              <span class="row-meta"><span class="lang-dot py" aria-hidden="true"></span>FastAPI, SQL · 2026</span>
             </div>
             <p class="row-desc" data-i18n="taskboard_desc">
               REST API для проектов и задач на FastAPI, SQLAlchemy 2.0 и Pydantic v2. Локально поднимается на SQLite, в Docker Compose — с PostgreSQL 16. Есть health-пробы, X-Request-ID и тесты pytest.
             </p>
             <div class="row-links">
               <a href="https://github.com/valentinavdonin/taskboard-api" target="_blank" rel="noopener" data-i18n="source_code">Код</a>
+              <button class="clone-btn" type="button" data-copy="git clone https://github.com/valentinavdonin/taskboard-api.git">git clone</button>
             </div>
           </li>
 
           <li>
             <div class="row-head">
               <a class="row-title" href="https://github.com/valentinavdonin/test-monitor" target="_blank" rel="noopener">test-monitor</a>
-              <span class="row-meta">2025 · Bash, systemd</span>
+              <span class="row-meta"><span class="lang-dot sh" aria-hidden="true"></span>Bash, systemd · 2025</span>
             </div>
             <p class="row-desc" data-i18n="monitor_desc">
               Компактный скрипт мониторинга Linux-процесса через systemd timer и logrotate. Отслеживает перезапуски по /proc/&lt;pid&gt;/stat и boot_id, атомарно пишет state и логирует реальный код ответа curl.
@@ -97,46 +108,50 @@
             <div class="row-links">
               <a href="https://github.com/valentinavdonin/test-monitor" target="_blank" rel="noopener" data-i18n="source_code">Код</a>
               <a href="https://github.com/valentinavdonin/test-monitor/blob/main/README.ru.md" target="_blank" rel="noopener" data-i18n="notes_link">Описание</a>
+              <button class="clone-btn" type="button" data-copy="git clone https://github.com/valentinavdonin/test-monitor.git">git clone</button>
             </div>
           </li>
         </ul>
       </section>
 
-      <section class="block" aria-labelledby="stack-heading">
-        <h2 id="stack-heading" data-i18n="stack_heading">Инструменты</h2>
-        <dl class="plain-list">
-          <div>
-            <dt>Frontend</dt>
-            <dd>TypeScript, JavaScript, React, Vite, HTML, CSS, Canvas, WebAssembly</dd>
+      <section id="stack" class="block" aria-labelledby="stack-heading">
+        <h2 id="stack-heading"><span class="idx">02</span><span data-i18n="stack_heading">Стек</span></h2>
+
+        <div class="code-card" role="region" aria-label="stack.ts">
+          <div class="code-bar">
+            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-file">stack.ts</span>
           </div>
-          <div>
-            <dt>Backend</dt>
-            <dd>Python, FastAPI, SQLAlchemy, Pydantic, Node.js, PostgreSQL, SQLite, Redis</dd>
-          </div>
-          <div>
-            <dt data-i18n="ops_label">Среда</dt>
-            <dd>Linux, Docker, systemd, Nginx, Bash, Git, GitHub Actions</dd>
-          </div>
-        </dl>
+          <pre class="code-body"><code><span class="tok-kw">export const</span> <span class="tok-id">stack</span> = {
+  <span class="tok-key">frontend</span>: [<span class="tok-str">"TypeScript"</span>, <span class="tok-str">"React"</span>, <span class="tok-str">"Vite"</span>, <span class="tok-str">"Canvas"</span>, <span class="tok-str">"WASM"</span>],
+  <span class="tok-key">backend</span>:  [<span class="tok-str">"Python"</span>, <span class="tok-str">"FastAPI"</span>, <span class="tok-str">"SQLAlchemy"</span>, <span class="tok-str">"Node.js"</span>],
+  <span class="tok-key">data</span>:     [<span class="tok-str">"PostgreSQL"</span>, <span class="tok-str">"SQLite"</span>, <span class="tok-str">"Redis"</span>],
+  <span class="tok-key">runtime</span>:  [<span class="tok-str">"Linux"</span>, <span class="tok-str">"Docker"</span>, <span class="tok-str">"systemd"</span>, <span class="tok-str">"Nginx"</span>, <span class="tok-str">"Bash"</span>],
+} <span class="tok-kw">as const</span>;</code></pre>
+        </div>
+
         <p class="note" data-i18n="infra_note">
           Инфраструктурные и DevOps-проекты вынесены на отдельный профиль — <a href="https://github.com/qwertqaze102-prog/devops-portfolio-hub" target="_blank" rel="noopener">qwertqaze102-prog</a>.
         </p>
       </section>
 
-      <section class="block" aria-labelledby="links-heading">
-        <h2 id="links-heading" data-i18n="links_heading">Связь</h2>
+      <section id="contact" class="block" aria-labelledby="links-heading">
+        <h2 id="links-heading"><span class="idx">03</span><span data-i18n="links_heading">Связь</span></h2>
         <div class="inline-links">
           <a href="https://github.com/valentinavdonin" target="_blank" rel="noopener">GitHub</a>
           <a href="https://t.me/valentin_06" target="_blank" rel="noopener">Telegram</a>
-          <a href="mailto:valentinavdonin531@gmail.com">valentinavdonin531@gmail.com</a>
-          <a href="mailto:vavdonin.84@mail.ru">vavdonin.84@mail.ru</a>
+          <button class="email-copy" type="button" data-copy="valentinavdonin531@gmail.com">valentinavdonin531@gmail.com</button>
+          <button class="email-copy" type="button" data-copy="vavdonin.84@mail.ru">vavdonin.84@mail.ru</button>
         </div>
       </section>
     </main>
 
     <footer class="foot">
       <span data-i18n="footer_copy">© 2026 Валентин Авдонин</span>
-      <span class="foot-right" data-i18n="footer_note">Без трекеров и внешних CDN</span>
+      <span class="kbd-hints">
+        <span><kbd>T</kbd> <em data-i18n="hint_theme">тема</em></span>
+        <span><kbd>L</kbd> <em data-i18n="hint_lang">язык</em></span>
+      </span>
     </footer>
   </div>
 </body>
