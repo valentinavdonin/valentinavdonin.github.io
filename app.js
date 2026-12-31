@@ -50,50 +50,6 @@
     }
   };
 
-  var PREVIEWS = {
-    devpulse: {
-      url: "fullstack.localhost.cc/devpulse",
-      href: "./devpulse/",
-      stack: "React 18 · TypeScript · Vite 6 · MIT",
-      img: "./assets/devpulse.jpg",
-      alt: "DevPulse UI Kanban screenshot"
-    },
-    taskboard: {
-      url: "github.com/valentinavdonin/taskboard-api",
-      href: "https://github.com/valentinavdonin/taskboard-api",
-      stack: "FastAPI · SQLAlchemy 2.0 · PostgreSQL 16",
-      code: [
-        "GET    /healthz",
-        "GET    /readyz",
-        "POST   /api/v1/projects",
-        "GET    /api/v1/tasks?status=in_progress",
-        "PATCH  /api/v1/tasks/{id}",
-        "GET    /api/v1/summary",
-        "",
-        "$ pytest -q",
-        "4 passed in 1.51s",
-        "",
-        "Headers: X-Request-ID, OpenAPI /docs"
-      ].join("\n")
-    },
-    monitor: {
-      url: "github.com/valentinavdonin/test-monitor",
-      href: "https://github.com/valentinavdonin/test-monitor",
-      stack: "Bash · systemd · logrotate · Makefile",
-      code: [
-        "$ make test",
-        "bash tests/test_monitor.sh",
-        "PASS: version flag (1.1.0)",
-        "PASS: /proc/<pid>/stat with spaces",
-        "PASS: atomic state update (mktemp+mv)",
-        "PASS: curl exit code preserved",
-        "PASS: reboot does not log restart",
-        "",
-        "Summary: PASS=13 FAIL=0"
-      ].join("\n")
-    }
-  };
-
   var I18N = {
     ru: {
       navHello: "Привет",
@@ -271,36 +227,11 @@
     save("va-lang-v8", lang);
   }
 
-  function showPreview(id) {
-    var data = PREVIEWS[id] || PREVIEWS.devpulse;
-    document.getElementById("previewUrl").textContent = data.url;
-    document.getElementById("previewStack").textContent = data.stack;
-    document.getElementById("previewLink").setAttribute("href", data.href);
-    var img = document.getElementById("previewImg");
-    var codeWrap = document.getElementById("previewCode");
-    if (data.img) {
-      img.hidden = false;
-      img.src = data.img;
-      img.alt = data.alt || "";
-      codeWrap.hidden = true;
-    } else {
-      img.hidden = true;
-      codeWrap.hidden = false;
-      document.getElementById("previewCodeText").textContent = data.code || "";
-    }
-    document.querySelectorAll(".project-row").forEach(function (row) {
-      row.classList.toggle("active", row.getAttribute("data-id") === id);
-    });
-  }
-
   function filterProjects() {
-    var firstVisible = null;
     document.querySelectorAll(".project-row").forEach(function (row) {
       var show = activeFilter === "all" || row.getAttribute("data-category") === activeFilter;
       row.hidden = !show;
-      if (show && !firstVisible) firstVisible = row.getAttribute("data-id");
     });
-    if (firstVisible) showPreview(firstVisible);
   }
 
   function renderSnippet() {
@@ -395,12 +326,11 @@
   });
 
   document.querySelectorAll(".project-row").forEach(function (row) {
-    var id = row.getAttribute("data-id");
-    row.addEventListener("mouseenter", function () { showPreview(id); });
-    row.addEventListener("focus", function () { showPreview(id); });
-    row.addEventListener("click", function (e) {
-      if (e.target.closest("a, button")) return;
-      showPreview(id);
+    row.addEventListener("mouseenter", function () {
+      document.querySelectorAll(".project-row").forEach(function (r) { r.classList.toggle("active", r === row); });
+    });
+    row.addEventListener("focus", function () {
+      document.querySelectorAll(".project-row").forEach(function (r) { r.classList.toggle("active", r === row); });
     });
   });
 
@@ -423,5 +353,4 @@
 
   applyLang();
   renderSnippet();
-  showPreview("devpulse");
 })();
