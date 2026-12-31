@@ -1,316 +1,512 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f0efe9">
-  <meta name="description" content="Валентин Авдонин — frontend и backend разработчик. Веб-приложения, REST API, браузерные утилиты, автоматизация и запуск под ключ.">
-  <meta property="og:title" content="Валентин Авдонин — Frontend & Backend разработчик">
-  <meta property="og:description" content="Веб-приложения, API, утилиты и запуск в продакшен — TypeScript, React, Python, PostgreSQL, Docker.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://fullstack.localhost.cc/">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>Валентин Авдонин — Frontend &amp; Backend разработчик</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="app.js?v=6" defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1b1b1b" />
+  <title>Valentin Avdonin — Full-Stack Developer</title>
+  <meta name="description" content="Valentin Avdonin — Full-Stack разработчик (Frontend & Backend): TypeScript, React, Python, FastAPI, PostgreSQL, Docker, Linux." />
+  <link rel="canonical" href="https://fullstack.localhost.cc/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Valentin Avdonin — Full-Stack Developer" />
+  <meta property="og:description" content="Веб-приложения, REST API, клиентские инструменты и Linux-утилиты." />
+  <meta property="og:url" content="https://fullstack.localhost.cc/" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
+  <script src="./app.js?v=8" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top">
-        <img class="brand-avatar" src="avatar.png" alt="Валентин Авдонин" width="28" height="28">
-        <span data-i18n="brand_name">Валентин Авдонин</span>
+  <!-- Fixed top bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#hello" aria-label="Valentin Avdonin">
+        <img class="brand-avatar" src="./avatar.png" alt="" width="28" height="28" />
+        <span class="brand-mark">[AVDONIN]</span>
       </a>
-      <div class="role-switch" role="navigation" aria-label="Раздел портфолио">
-        <span class="role-item active" aria-current="page">Dev</span>
-        <a class="role-item" href="https://devops-1.localhost.cc/">DevOps</a>
+
+      <div class="topbar-contact">
+        <button class="contact-inline" type="button" data-copy="valentinavdonin531@gmail.com">valentinavdonin531@gmail.com</button>
+        <span class="slash">/</span>
+        <a class="contact-inline" href="https://t.me/valentin_06" target="_blank" rel="noopener">@valentin_06</a>
       </div>
-      <nav class="nav" aria-label="Навигация">
-        <a href="#services" data-i18n="nav_services">Чем помогаю</a>
-        <a href="#projects" data-i18n="nav_projects">Проекты</a>
-        <a href="#approach" data-i18n="nav_approach">Подход</a>
-        <a href="#contact" data-i18n="nav_contact">Связь</a>
-      </nav>
-      <div class="toggles">
-        <button id="lang-toggle" class="text-btn" type="button" aria-label="Switch language">EN</button>
-        <span class="sep" aria-hidden="true">/</span>
-        <button id="theme-toggle" class="text-btn" type="button" aria-label="Toggle theme" data-i18n="theme_btn">Тёмная</button>
+
+      <div class="topbar-right">
+        <div class="profile-switch" role="navigation" aria-label="Profile switcher">
+          <span class="active" aria-current="page">Dev</span>
+          <a href="https://devops-1.localhost.cc/">DevOps</a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main id="top" class="wrap">
-    <!-- Hero Bento Row -->
-    <section class="hero-grid" aria-label="О себе">
-      <div class="tile hero-main">
-        <span class="eyebrow" data-i18n="hero_eyebrow">Frontend &amp; Backend разработчик</span>
-        <h1 data-i18n="hero_title">Собираю веб-приложения, API и рабочие инструменты под ключ.</h1>
-        <p class="hero-lead" data-i18n="hero_lead">
-          Привет, я Валентин. Помогаю превратить идею в живой сервис: от аккуратного интерфейса и базы данных до тестов, контейнера и HTTPS на своём домене. Стараюсь держать код простым, чтобы его можно было спокойно поддерживать через год.
-        </p>
-        <div class="hero-actions">
-          <a class="btn solid" href="https://t.me/valentin_06" target="_blank" rel="noopener" data-i18n="cta_tg">Написать в Telegram</a>
-          <a class="btn" href="#projects" data-i18n="cta_work">Смотреть проекты</a>
-          <a class="btn ghost" href="https://github.com/valentinavdonin" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
+  <!-- Slide-out navigation drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand-mark">[AVDONIN]</span>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="drawer-nav" aria-label="Main navigation">
+      <a href="#hello" data-i18n="navHello">Привет</a>
+      <a href="#about" data-i18n="navAbout">О себе</a>
+      <a href="#services" data-i18n="navServices">Что делаю</a>
+      <a href="#stack" data-i18n="navStack">Стек</a>
+      <a href="#projects" data-i18n="navProjects">Работы</a>
+      <a href="#workflow" data-i18n="navWorkflow">Как работаю</a>
+      <a href="#code" data-i18n="navCode">Код и API</a>
+      <a href="#contacts" data-i18n="navContacts">Контакты</a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="drawer-link" href="https://devops-1.localhost.cc/">DevOps / SRE → devops-1.localhost.cc</a>
+      <a class="drawer-link" href="https://github.com/valentinavdonin" target="_blank" rel="noopener">GitHub / valentinavdonin</a>
+      <a class="drawer-link" href="https://t.me/valentin_06" target="_blank" rel="noopener">Telegram / @valentin_06</a>
+    </div>
+  </aside>
 
-      <aside class="tile hero-side">
-        <div class="side-block">
-          <span class="label" data-i18n="side_time_label">Сейчас у меня</span>
-          <div class="big-clock" id="live-clock">--:--</div>
-          <span class="small-note" data-i18n="side_place">Урал, UTC+5</span>
-        </div>
-        <div class="side-divider"></div>
-        <dl class="side-meta">
-          <div>
-            <dt data-i18n="side_avail_k">Формат</dt>
-            <dd data-i18n="side_avail_v">Проектная работа, удалённо</dd>
-          </div>
-          <div>
-            <dt data-i18n="side_lang_k">Языки</dt>
-            <dd>Русский, English</dd>
-          </div>
-          <div>
-            <dt data-i18n="side_dom_k">Адрес</dt>
-            <dd class="mono">fullstack.localhost.cc</dd>
-          </div>
-        </dl>
-      </aside>
-    </section>
+  <!-- Right-side dot navigation -->
+  <nav class="side-dots" aria-label="Section indicator">
+    <a href="#hello" class="active" data-section="hello" title="Привет"></a>
+    <a href="#about" data-section="about" title="О себе"></a>
+    <a href="#services" data-section="services" title="Что делаю"></a>
+    <a href="#stack" data-section="stack" title="Стек"></a>
+    <a href="#projects" data-section="projects" title="Работы"></a>
+    <a href="#workflow" data-section="workflow" title="Как работаю"></a>
+    <a href="#code" data-section="code" title="Код и API"></a>
+    <a href="#contacts" data-section="contacts" title="Контакты"></a>
+  </nav>
 
-    <!-- What I build -->
-    <section id="services" class="section">
-      <div class="sec-head">
-        <h2 data-i18n="services_title">Чем могу помочь</h2>
-        <p data-i18n="services_sub">Не только репозитории на GitHub — задачи от макета до работающего сервиса.</p>
-      </div>
-      <div class="grid-3">
-        <article class="tile flat">
-          <span class="label">01</span>
-          <h3 data-i18n="srv1_t">Веб-интерфейсы и утилиты</h3>
-          <p data-i18n="srv1_d">
-            Адаптивные сайты, личные кабинеты, дашборды и браузерные инструменты на React, TypeScript или чистом JS — быстрые и понятные без лишнего визуального шума.
-          </p>
-        </article>
-        <article class="tile flat">
-          <span class="label">02</span>
-          <h3 data-i18n="srv2_t">Серверные API и данные</h3>
-          <p data-i18n="srv2_d">
-            REST API на Python (FastAPI) и Node.js, проектирование схем PostgreSQL и SQLite, кэширование на Redis, валидация, OpenAPI-документация и автотесты.
-          </p>
-        </article>
-        <article class="tile flat">
-          <span class="label">03</span>
-          <h3 data-i18n="srv3_t">Автоматизация и запуск</h3>
-          <p data-i18n="srv3_d">
-            Сборка в Docker Compose, настройка Linux / systemd / Nginx, CI-проверки, привязка доменов и выпуск SSL — чтобы проект нормально работал в сети.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Selected work -->
-    <section id="projects" class="section">
-      <div class="sec-head">
-        <h2 data-i18n="projects_title">Избранные проекты</h2>
-        <p data-i18n="projects_sub">Живые продукты, полные стеки и системные утилиты — без учебных заглушек.</p>
-      </div>
-
-      <div class="bento-projects">
-        <!-- Blackbar -->
-        <article class="tile blackbar-tile">
-          <div class="bb-copy">
-            <span class="label">2026 · Merry Shipmas · JS / WASM</span>
-            <h3>Blackbar</h3>
-            <p data-i18n="blackbar_desc">
-              Инструмент для приватного закрашивания PDF и картинок прямо в браузере. Файл не уходит на сервер: внутри локальный OCR (RU/EN/ES), поиск с экранной клавиатурой и экспорт в плоскую картинку.
-            </p>
-            <div class="links">
-              <a href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener" data-i18n="open_live">Открыть продукт</a>
-              <a href="https://github.com/valentinavdonin/blackbar" target="_blank" rel="noopener" data-i18n="view_code">Код</a>
-            </div>
-          </div>
-          <div class="bb-art" aria-hidden="true">
-            <div class="sheet">
-              <div class="ln s"></div>
-              <div class="ln"></div>
-              <div class="rd"></div>
-              <div class="ln m"></div>
-              <div class="r2"><div class="ln xs"></div><div class="rd mark"></div></div>
-              <div class="ln"></div>
-              <div class="rd m"></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Full-Stack Pair -->
-        <article class="tile pair-tile">
-          <span class="label">2026 · React / TS / FastAPI / Postgres</span>
-          <h3>devpulse-ui + taskboard-api</h3>
-          <p data-i18n="pair_desc">
-            Цельная связка frontend + backend: канбан-доска на React 18 с поиском, фильтрами и офлайн-режимом в localStorage, плюс REST API на FastAPI, SQLAlchemy 2.0 и PostgreSQL 16 в Docker Compose.
-          </p>
-          <div class="sketch" aria-hidden="true">
-            <div class="sk-board">
-              <div><i></i><b></b><b></b></div>
-              <div><i></i><b class="a"></b></div>
-              <div><i></i><b class="d"></b></div>
-            </div>
-            <span class="sk-sep">↔</span>
-            <div class="sk-api">
-              <span>GET /api/v1/tasks → 200</span>
-              <span>POST /api/v1/projects → 201</span>
-              <span>PATCH /tasks/{id} → 200</span>
-            </div>
-          </div>
-          <div class="links">
-            <a href="https://github.com/valentinavdonin/devpulse-ui" target="_blank" rel="noopener">Frontend</a>
-            <a href="https://github.com/valentinavdonin/taskboard-api" target="_blank" rel="noopener">Backend API</a>
-            <button class="copy-inline" type="button" data-copy="git clone https://github.com/valentinavdonin/taskboard-api.git">clone api</button>
-          </div>
-        </article>
-
-        <!-- test-monitor contrast tile -->
-        <article class="tile ink-tile">
-          <span class="label">2025 · Bash / systemd / Linux</span>
-          <h3>test-monitor</h3>
-          <p data-i18n="monitor_desc">
-            Скрипт мониторинга Linux-процесса через systemd timer и logrotate. Безопасно читает /proc/&lt;pid&gt;/stat и boot_id, атомарно пишет state и сохраняет настоящий код ошибки curl. Покрыт тестами (13/13).
-          </p>
-          <pre class="cmd" aria-hidden="true">$ make test
-PASS: restart logged (pid 123 → 456)
-PASS: curl exit code preserved (exit=22)</pre>
-          <div class="links">
-            <a href="https://github.com/valentinavdonin/test-monitor" target="_blank" rel="noopener" data-i18n="view_code">Код</a>
-            <a href="https://github.com/valentinavdonin/test-monitor/blob/main/README.ru.md" target="_blank" rel="noopener" data-i18n="read_notes">Описание</a>
-            <button class="copy-inline" type="button" data-copy="git clone https://github.com/valentinavdonin/test-monitor.git">clone</button>
-          </div>
-        </article>
-
-        <!-- Separate DevOps site -->
-        <article class="tile infra-tile">
-          <span class="label" data-i18n="infra_kicker">Отдельное направление · DevOps &amp; SRE</span>
-          <h3>devops-1.localhost.cc</h3>
-          <p data-i18n="infra_desc">
-            Инфраструктурные и платформенные проекты веду отдельно: Kubernetes, Terraform для AWS, Ansible, Prometheus/Grafana, Loki и готовые шаблоны CI/CD (14 открытых репозиториев).
-          </p>
-          <div class="infra-stats">
-            <div><strong>14</strong><span data-i18n="infra_s1">инфра-репо</span></div>
-            <div><strong>K8s · AWS</strong><span data-i18n="infra_s2">основной фокус</span></div>
-          </div>
-          <div class="links">
-            <a href="https://devops-1.localhost.cc" target="_blank" rel="noopener" data-i18n="open_site">Открыть сайт</a>
-            <a href="https://github.com/qwertqaze102-prog/devops-portfolio-hub" target="_blank" rel="noopener">GitHub (qwertqaze102-prog)</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Approach / How I work -->
-    <section id="approach" class="section">
-      <div class="sec-head">
-        <h2 data-i18n="approach_title">Как работаю</h2>
-        <p data-i18n="approach_sub">Короткий процесс без лишних созвонов и раздутого ТЗ.</p>
-      </div>
-      <div class="grid-3">
-        <div class="step">
-          <span class="step-num">1</span>
-          <h3 data-i18n="st1_t">Разбираю задачу</h3>
-          <p data-i18n="st1_d">Уточняю цель, ограничения и самый прямой способ сделать рабочую первую версию.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">2</span>
-          <h3 data-i18n="st2_t">Собираю и проверяю</h3>
-          <p data-i18n="st2_d">Пишу понятный код без лишних зависимостей, проверяю ключевые сценарии тестами.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">3</span>
-          <h3 data-i18n="st3_t">Довожу до живой ссылки</h3>
-          <p data-i18n="st3_d">Настраиваю сборку, Docker или статический хостинг, домен, HTTPS и короткий README.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stack + Verified facts -->
-    <section class="section">
-      <div class="grid-2">
-        <div class="tile">
-          <span class="label" data-i18n="stack_label">Инструменты</span>
-          <dl class="stack-dl">
-            <div>
-              <dt>Frontend</dt>
-              <dd>TypeScript, JavaScript, React, Vite, HTML, CSS, Canvas, WebAssembly</dd>
-            </div>
-            <div>
-              <dt>Backend</dt>
-              <dd>Python, FastAPI, SQLAlchemy, Pydantic, Node.js, PostgreSQL, SQLite, Redis</dd>
-            </div>
-            <div>
-              <dt data-i18n="ops_label">Среда</dt>
-              <dd>Linux, Docker, systemd, Nginx, Bash, Git, GitHub Actions, GitLab CI</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="tile">
-          <span class="label" data-i18n="facts_label">Коротко о профиле</span>
-          <div class="facts-grid">
-            <div>
-              <strong>6</strong>
-              <span data-i18n="f_repos">открытых репо (Full-Stack)</span>
-            </div>
-            <div>
-              <strong>3</strong>
-              <span data-i18n="f_ach">достижения GitHub</span>
-            </div>
-            <div>
-              <strong>14</strong>
-              <span data-i18n="f_ops">открытых репо (DevOps / SRE)</span>
-            </div>
-            <div>
-              <strong>2</strong>
-              <span data-i18n="f_sites">живых сайта с проектами</span>
-            </div>
-          </div>
-          <p class="small-note mono">Quickdraw · Pull Shark · YOLO · Merry Shipmas 2026</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section">
-      <div class="tile contact-box">
-        <div class="contact-copy">
-          <span class="label" data-i18n="contact_kicker">Связь</span>
-          <h2 data-i18n="contact_title">Есть задача или идея? Напишите напрямую.</h2>
-          <p data-i18n="contact_desc">
-            Быстрее всего отвечаю в Telegram. Подойдут и короткое описание задачи, и ссылка на проект или вакансию.
+  <main>
+    <!-- 01 Hero -->
+    <section id="hello" class="band band-hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker" data-i18n="heroKicker">Full-Stack · Frontend &amp; Backend</p>
+          <h1>
+            <span data-i18n="heroLine1">Привет, я Валентин</span><br />
+            <span class="accent" data-i18n="heroLine2">Авдонин</span><span class="cursor" aria-hidden="true">_</span>
+          </h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Делаю веб-приложения, REST API и небольшие утилиты для браузера и Linux. Основной стек — TypeScript, React, Python, FastAPI и PostgreSQL.
           </p>
           <div class="hero-actions">
-            <a class="btn solid" href="https://t.me/valentin_06" target="_blank" rel="noopener">Telegram @valentin_06</a>
-            <a class="btn" href="https://github.com/valentinavdonin" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn" href="https://devops-1.localhost.cc" target="_blank" rel="noopener">devops-1.localhost.cc</a>
+            <a class="btn btn-accent" href="#projects" data-i18n="ctaProjects">Смотреть работы</a>
+            <a class="btn btn-ghost" href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener">Blackbar ↗</a>
+            <a class="btn btn-ghost" href="./devpulse/" target="_blank" rel="noopener">DevPulse ↗</a>
+          </div>
+          <div class="hero-sublinks">
+            <a href="https://github.com/valentinavdonin" target="_blank" rel="noopener">github.com/valentinavdonin</a>
+            <span class="dot-sep">·</span>
+            <a href="https://devops-1.localhost.cc/">devops-1.localhost.cc</a>
           </div>
         </div>
-        <div class="mail-list">
-          <button class="mail-row" type="button" data-copy="valentinavdonin531@gmail.com">
-            <span>valentinavdonin531@gmail.com</span>
-            <em data-i18n="copy_word">копировать</em>
-          </button>
-          <button class="mail-row" type="button" data-copy="vavdonin.84@mail.ru">
-            <span>vavdonin.84@mail.ru</span>
-            <em data-i18n="copy_word">копировать</em>
-          </button>
+        <div class="hero-visual">
+          <img src="./assets/hero-studio.jpg" alt="Isometric developer workspace illustration with TypeScript, Python, and code panels" width="670" height="713" />
         </div>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll down">↓</a>
+    </section>
+
+    <!-- 02 About -->
+    <section id="about" class="band">
+      <span class="watermark" aria-hidden="true" data-i18n="wmAbout">о себе</span>
+      <div class="container">
+        <h2 class="section-title">
+          <span class="accent" data-i18n="aboutA">О</span> <span data-i18n="aboutB">себе</span>
+        </h2>
+
+        <div class="about-body">
+          <p class="about-caps" data-i18n="aboutCaps">ВАЛЕНТИН АВДОНИН · РАЗРАБОТЧИК</p>
+          <p data-i18n="aboutP1">
+            Собираю проекты целиком — от интерфейса в браузере до API, схемы базы данных, Docker-контейнера и тестов. Делаю ставку на понятную архитектуру, строгую типизацию и минимум лишних зависимостей.
+          </p>
+          <p data-i18n="aboutP2">
+            Веду два отдельных профиля: этот сайт и GitHub <strong>valentinavdonin</strong> посвящены продуктовой разработке (Frontend, Backend, CLI), а инфраструктура, Kubernetes, Terraform и мониторинг вынесены на <a href="https://devops-1.localhost.cc/">devops-1.localhost.cc</a>.
+          </p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </span>
+            <div>
+              <strong>6</strong>
+              <span data-i18n="statRepos">публичных репозиториев</span>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            </span>
+            <div>
+              <strong>2</strong>
+              <span data-i18n="statApps">живых веб-приложения</span>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg>
+            </span>
+            <div>
+              <strong>3</strong>
+              <span data-i18n="statAch">достижения GitHub</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Focus / Services -->
+    <section id="services" class="band band-alt">
+      <span class="watermark" aria-hidden="true" data-i18n="wmServices">направления</span>
+      <div class="container">
+        <h2 class="section-title">
+          <span class="accent" data-i18n="servA">Что</span> <span data-i18n="servB">я делаю</span>
+        </h2>
+
+        <div class="cols-3">
+          <article class="open-item">
+            <svg class="line-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="10" width="36" height="24" rx="3"/>
+              <path d="M16 40h16M24 34v6M18 19l-4 3 4 3M30 19l4 3-4 3M26 17l-4 10"/>
+            </svg>
+            <h3 data-i18n="s1Title">ВЕБ-ПРИЛОЖЕНИЯ<br />И ИНТЕРФЕЙСЫ</h3>
+            <p data-i18n="s1Text">
+              SPA, панели управления и браузерные инструменты на React и TypeScript. Клиентская обработка файлов через Canvas, Web Workers и WebAssembly.
+            </p>
+          </article>
+
+          <article class="open-item">
+            <svg class="line-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="24" cy="12" rx="14" ry="5"/>
+              <path d="M10 12v12c0 2.76 6.27 5 14 5s14-2.24 14-5V12"/>
+              <path d="M10 24v12c0 2.76 6.27 5 14 5s14-2.24 14-5V24"/>
+            </svg>
+            <h3 data-i18n="s2Title">BACKEND<br />И REST API</h3>
+            <p data-i18n="s2Text">
+              Серверы на FastAPI и Node.js, валидация Pydantic, SQLAlchemy 2.0, PostgreSQL и SQLite. OpenAPI-схема, health-чеки, миграции и тесты pytest.
+            </p>
+          </article>
+
+          <article class="open-item">
+            <svg class="line-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="8" width="36" height="32" rx="3"/>
+              <path d="m14 20 6 5-6 5M24 30h10"/>
+            </svg>
+            <h3 data-i18n="s3Title">АВТОМАТИЗАЦИЯ<br />И LINUX-УТИЛИТЫ</h3>
+            <p data-i18n="s3Text">
+              Скрипты Bash, systemd oneshot/timer, logrotate, Makefile и CI-пайплайны. Аккуратная обработка ошибок и автотесты без магии.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Stack / Competencies -->
+    <section id="stack" class="band">
+      <span class="watermark" aria-hidden="true" data-i18n="wmStack">технологии</span>
+      <div class="container">
+        <h2 class="section-title">
+          <span class="accent" data-i18n="stackA">Основной</span> <span data-i18n="stackB">стек</span>
+        </h2>
+
+        <div class="cols-3">
+          <article class="open-item">
+            <svg class="line-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 34h20a8 8 0 0 0 1.4-15.87A11 11 0 0 0 14 20a7 7 0 0 0 0 14Z"/>
+            </svg>
+            <h3>BACKEND</h3>
+            <ul class="stack-list">
+              <li>Python 3.12+, FastAPI, Pydantic v2</li>
+              <li>SQLAlchemy 2.0, Node.js, REST / OpenAPI</li>
+              <li>PostgreSQL 16, SQLite, Redis</li>
+              <li>pytest, Docker Compose, non-root images</li>
+            </ul>
+          </article>
+
+          <article class="open-item">
+            <svg class="line-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="10" width="32" height="22" rx="2"/>
+              <path d="M4 36h40"/>
+            </svg>
+            <h3>FRONTEND</h3>
+            <ul class="stack-list">
+              <li>TypeScript (strict), JavaScript (ES2023)</li>
+              <li>React 18, Vite 6, HTML5, CSS3</li>
+              <li>Canvas, Web Workers, WebAssembly</li>
+              <li>pdf.js, pdf-lib, tesseract.js</li>
+            </ul>
+          </article>
+
+          <article class="open-item">
+            <svg class="line-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="24" cy="24" r="6"/>
+              <path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M36.7 11.3l-3.5 3.5M14.8 33.2l-3.5 3.5"/>
+            </svg>
+            <h3>RUNTIME &amp; INFRA</h3>
+            <ul class="stack-list">
+              <li>Linux, Bash, systemd, Nginx, logrotate</li>
+              <li>Git, GitHub Actions, GitLab CI/CD</li>
+              <li>Makefile, ShellCheck, автотесты</li>
+              <li class="stack-link"><span data-i18n="stackOps">Отдельный трек:</span> <a href="https://devops-1.localhost.cc/">devops-1.localhost.cc ↗</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Projects (Numbered editorial rows + live preview) -->
+    <section id="projects" class="band band-projects">
+      <span class="watermark" aria-hidden="true" data-i18n="wmProjects">проекты</span>
+      <div class="container">
+        <div class="projects-head">
+          <h2 class="section-title">
+            <span class="accent" data-i18n="projA">Мои</span> <span data-i18n="projB">работы</span>
+          </h2>
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" type="button" data-filter="all" data-i18n="fAll">Все</button>
+            <button class="filter-btn" type="button" data-filter="frontend">Frontend</button>
+            <button class="filter-btn" type="button" data-filter="backend">Backend</button>
+            <button class="filter-btn" type="button" data-filter="cli">CLI</button>
+          </div>
+        </div>
+
+        <div class="projects-layout">
+          <div class="project-rows" id="projectRows">
+            <article class="project-row active" data-id="blackbar" data-category="frontend" tabindex="0">
+              <span class="row-num">01</span>
+              <div class="row-content">
+                <div class="row-title-line">
+                  <h3>Blackbar — OCR и редактирование PDF</h3>
+                  <span class="row-tag">JS · WASM</span>
+                </div>
+                <p data-i18n="pBlackbar">
+                  Браузерное закрашивание PDF и изображений без загрузки файла на сервер. Встроенный OCR (RU/EN/ES), экранная клавиатура, темы и экспорт в плоский растр. Merry Shipmas 2026.
+                </p>
+                <div class="row-links">
+                  <a class="row-action primary" href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener" data-i18n="openLive">Открыть ↗</a>
+                  <a class="row-action" href="https://github.com/valentinavdonin/blackbar" target="_blank" rel="noopener" data-i18n="source">Код</a>
+                  <button class="row-action copy-inline" type="button" data-copy="git clone https://github.com/valentinavdonin/blackbar.git">git clone</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-row" data-id="devpulse" data-category="frontend" tabindex="0">
+              <span class="row-num">02</span>
+              <div class="row-content">
+                <div class="row-title-line">
+                  <h3>DevPulse UI — канбан-доска задач</h3>
+                  <span class="row-tag">TS · React 18</span>
+                </div>
+                <p data-i18n="pDevpulse">
+                  Интерфейс управления задачами на React 18, TypeScript (strict) и Vite 6. Поиск, фильтры, RU/EN, тёмная/светлая тема, 5 юнит-тестов. Работает на localStorage или с taskboard-api через VITE_API_URL.
+                </p>
+                <div class="row-links">
+                  <a class="row-action primary" href="./devpulse/" target="_blank" rel="noopener" data-i18n="openDemo">Живое демо ↗</a>
+                  <a class="row-action" href="https://github.com/valentinavdonin/devpulse-ui" target="_blank" rel="noopener" data-i18n="source">Код</a>
+                  <button class="row-action copy-inline" type="button" data-copy="git clone https://github.com/valentinavdonin/devpulse-ui.git">git clone</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-row" data-id="taskboard" data-category="backend" tabindex="0">
+              <span class="row-num">03</span>
+              <div class="row-content">
+                <div class="row-title-line">
+                  <h3>Taskboard API — FastAPI + PostgreSQL</h3>
+                  <span class="row-tag">Python · Docker</span>
+                </div>
+                <p data-i18n="pTaskboard">
+                  REST API для проектов и задач на FastAPI, SQLAlchemy 2.0 и Pydantic v2. Локально на SQLite, в Docker Compose — с PostgreSQL 16. /healthz, /readyz, X-Request-ID, OpenAPI и тесты pytest (4/4).
+                </p>
+                <div class="row-links">
+                  <a class="row-action primary" href="https://github.com/valentinavdonin/taskboard-api" target="_blank" rel="noopener" data-i18n="openRepo">Репозиторий ↗</a>
+                  <button class="row-action copy-inline" type="button" data-copy="git clone https://github.com/valentinavdonin/taskboard-api.git">git clone</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-row" data-id="monitor" data-category="cli" tabindex="0">
+              <span class="row-num">04</span>
+              <div class="row-content">
+                <div class="row-title-line">
+                  <h3>test-monitor — мониторинг Linux-процесса</h3>
+                  <span class="row-tag">Bash · systemd</span>
+                </div>
+                <p data-i18n="pMonitor">
+                  Лёгкий сервис systemd oneshot + timer + logrotate. Корректный разбор /proc/&lt;pid&gt;/stat при пробелах в имени, реальный код выхода curl, атомарная запись состояния и 13/13 автотестов.
+                </p>
+                <div class="row-links">
+                  <a class="row-action primary" href="https://github.com/valentinavdonin/test-monitor" target="_blank" rel="noopener" data-i18n="openRepo">Репозиторий ↗</a>
+                  <a class="row-action" href="https://github.com/valentinavdonin/test-monitor/blob/main/README.ru.md" target="_blank" rel="noopener">README (RU)</a>
+                  <button class="row-action copy-inline" type="button" data-copy="git clone https://github.com/valentinavdonin/test-monitor.git">git clone</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="project-preview" aria-label="Project preview">
+            <div class="preview-frame" id="previewFrame">
+              <div class="preview-chrome">
+                <span class="pdot"></span><span class="pdot"></span><span class="pdot"></span>
+                <span class="preview-url" id="previewUrl">valentinavdonin.github.io/blackbar</span>
+              </div>
+              <div class="preview-stage" id="previewStage">
+                <img id="previewImg" src="./assets/blackbar.jpg" alt="Blackbar live app screenshot" />
+                <div class="preview-code" id="previewCode" hidden>
+                  <pre><code id="previewCodeText"></code></pre>
+                </div>
+              </div>
+              <div class="preview-meta">
+                <span id="previewStack">pdf.js · pdf-lib · tesseract.js · MIT</span>
+                <a id="previewLink" href="https://valentinavdonin.github.io/blackbar/" target="_blank" rel="noopener">↗</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="projects-foot">
+          <a class="more-link" href="https://github.com/valentinavdonin?tab=repositories" target="_blank" rel="noopener" data-i18n="allRepos">Все публичные репозитории на GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Workflow (Overlapping cobalt cards, omcode-inspired) -->
+    <section id="workflow" class="band band-workflow">
+      <span class="watermark" aria-hidden="true" data-i18n="wmWorkflow">процесс</span>
+      <div class="container">
+        <h2 class="section-title">
+          <span class="accent" data-i18n="wfA">Как</span> <span data-i18n="wfB">работаю</span>
+        </h2>
+
+        <div class="wf-grid">
+          <article class="wf-card">
+            <h3 data-i18n="wf1Title">От идеи<br />до рабочего демо</h3>
+            <div class="wf-panel">
+              <p class="wf-sub" data-i18n="wf1Sub">MVP / Новый сервис / Веб-инструмент</p>
+              <span class="wf-label" data-i18n="wfApproach">КАК ВЫГЛЯДИТ</span>
+              <p data-i18n="wf1Body">
+                Фиксируем задачу и минимум нужных экранов/эндпоинтов. Собираю рабочий прототип в браузере, добавляю API и схему БД, покрываю критичные места тестами.
+              </p>
+              <span class="wf-label" data-i18n="wfOutput">НА ВЫХОДЕ</span>
+              <p data-i18n="wf1Out">Чистый репозиторий, Dockerfile / Compose, понятный README и живое демо.</p>
+            </div>
+          </article>
+
+          <article class="wf-card">
+            <h3 data-i18n="wf2Title">Доработка<br />и стабилизация</h3>
+            <div class="wf-panel">
+              <p class="wf-sub" data-i18n="wf2Sub">Багфиксы / Рефакторинг / Интеграции</p>
+              <span class="wf-label" data-i18n="wfApproach">КАК ВЫГЛЯДИТ</span>
+              <p data-i18n="wf2Body">
+                Разбираю узкие места и баги по факту — логи, код выхода, граничные случаи. Чищу типизацию и зависимости, добавляю проверки в CI.
+              </p>
+              <span class="wf-label" data-i18n="wfInfra">ИНФРАСТРУКТУРА</span>
+              <p data-i18n="wf2Out">Если нужен деплой, TLS, мониторинг или Kubernetes — подключаю стек из DevOps-профиля.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Code & API -->
+    <section id="code" class="band">
+      <span class="watermark" aria-hidden="true" data-i18n="wmCode">код</span>
+      <div class="container">
+        <div class="code-head">
+          <h2 class="section-title">
+            <span class="accent" data-i18n="codeA">Код</span> <span data-i18n="codeB">и API</span>
+          </h2>
+          <div class="snippet-tabs" role="tablist" aria-label="Code examples">
+            <button type="button" class="snip-tab active" data-snip="api">taskboard-api</button>
+            <button type="button" class="snip-tab" data-snip="ui">devpulse-ui</button>
+            <button type="button" class="snip-tab" data-snip="cli">test-monitor</button>
+          </div>
+        </div>
+
+        <div class="terminal">
+          <div class="terminal-head">
+            <span id="snipLabel">bash — taskboard-api</span>
+            <button type="button" class="copy-btn" id="snipCopy">copy</button>
+          </div>
+          <pre><code id="snipCode"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Contacts -->
+    <section id="contacts" class="band band-contacts">
+      <svg class="map-mesh" viewBox="0 0 1200 620" fill="none" aria-hidden="true">
+        <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+          <path d="M-40 120 L260 60 L540 190 L880 90 L1240 210"/>
+          <path d="M-20 310 L290 250 L610 350 L930 240 L1260 360"/>
+          <path d="M120 620 L260 60 M420 620 L540 190 M740 620 L880 90 M1030 620 L1140 180"/>
+          <path d="M180 480 L470 430 L760 510 L1080 420 L1250 520"/>
+          <path d="M540 190 L290 250 L470 430 L610 350 L880 90"/>
+          <path d="M760 510 L930 240 L1080 420"/>
+        </g>
+        <g stroke="rgba(117,143,255,0.22)" stroke-width="1.2">
+          <circle cx="540" cy="190" r="6"/>
+          <circle cx="610" cy="350" r="4"/>
+          <circle cx="930" cy="240" r="5"/>
+          <circle cx="760" cy="510" r="4"/>
+          <circle cx="880" cy="90" r="4"/>
+          <path d="M540 190 L930 240 L760 510"/>
+        </g>
+      </svg>
+
+      <span class="watermark" aria-hidden="true" data-i18n="wmContacts">контакты</span>
+      <div class="container contacts-inner">
+        <h2 class="section-title">
+          <span class="accent" data-i18n="contA">Связаться</span><br />
+          <span data-i18n="contB">со мной</span>
+        </h2>
+        <p class="contacts-loc" data-i18n="contLoc">Удалённо · UTC+5 · Открыт к интересным задачам и проектам</p>
+
+        <div class="contact-big">
+          <button class="big-link" type="button" data-copy="valentinavdonin531@gmail.com">
+            <span>valentinavdonin531@gmail.com</span>
+            <em class="copy-hint" data-i18n="clickCopy">нажмите, чтобы скопировать</em>
+          </button>
+          <button class="big-link alt" type="button" data-copy="vavdonin.84@mail.ru">
+            <span>vavdonin.84@mail.ru</span>
+          </button>
+          <a class="big-link tg" href="https://t.me/valentin_06" target="_blank" rel="noopener">
+            <span>Telegram: @valentin_06 ↗</span>
+          </a>
+        </div>
+
+        <footer class="site-footer">
+          <div class="footer-left">
+            <p>© 2026 Valentin Avdonin · MIT</p>
+            <p class="footer-sub">
+              <span>fullstack.localhost.cc</span>
+              <span>↔</span>
+              <a href="https://devops-1.localhost.cc/">devops-1.localhost.cc</a>
+            </p>
+          </div>
+          <div class="footer-right">
+            <a class="pill-badge" href="https://github.com/valentinavdonin" target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <strong>valentinavdonin</strong>
+            </a>
+            <a class="circle-btn" href="https://t.me/valentin_06" target="_blank" rel="noopener" aria-label="Telegram">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            </a>
+          </div>
+        </footer>
       </div>
     </section>
   </main>
-
-  <footer class="foot wrap">
-    <span>© 2026 <span data-i18n="footer_name">Валентин Авдонин</span> · <span class="mono">fullstack.localhost.cc</span> ↔ <a class="foot-link mono" href="https://devops-1.localhost.cc/">devops-1.localhost.cc</a></span>
-    <span class="mono foot-hints" data-i18n="footer_note">T — тема · L — язык</span>
-  </footer>
 </body>
 </html>
