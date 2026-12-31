@@ -1,134 +1,112 @@
 (function () {
-  var dict = {
-    en: {
-      nav_projects: "Projects",
-      nav_achievements: "Achievements",
-      nav_stack: "Stack",
-      nav_contact: "Contact",
-      theme_light: "Light",
-      theme_dark: "Dark",
-      hero_eyebrow: "Full-Stack Developer · Frontend & Backend",
-      hero_title: "Valentin Avdonin",
-      hero_lead: "I build responsive web applications, client-side browser tools, reliable backend APIs, and lightweight Linux utilities.",
-      cta_blackbar: "Open Blackbar",
-      cta_infra: "Infra / SRE Profile",
-      projects_title: "Selected Projects",
-      badge_live: "Live · Frontend",
-      badge_fe: "Frontend",
-      badge_be: "Backend API",
-      badge_backend: "Backend · Systems",
-      badge_shipped: "Shipped",
-      blackbar_desc: "Client-side PDF and image redaction tool running directly in the browser. Includes local WASM OCR (eng/rus/spa), text search with an EN/RU on-screen keyboard, dark/light themes, and flat raster export so removed text cannot be recovered underneath.",
-      devpulse_desc: "React 18 + TypeScript + Vite Kanban task board with live search, project and priority filters, EN/RU toggle, dark/light theme, localStorage demo mode, and optional taskboard-api integration.",
-      taskboard_desc: "FastAPI + SQLAlchemy 2.0 + Pydantic v2 REST API for projects and tasks. Includes filtering, search, pagination, /healthz & /readyz, X-Request-ID middleware, pytest suite, Docker Compose with PostgreSQL 16, and CI.",
-      monitor_desc: "Lightweight Linux process monitor built with Bash, systemd oneshot/timer, and logrotate. Detects restarts safely via /proc/<pid>/stat starttime + boot_id, updates state atomically, preserves real curl exit codes, and ships with automated tests and CI.",
-      link_app: "Launch App ↗",
-      link_source: "Source ↗",
-      ach_title: "Achievements & Events",
-      ach_shipmas: "Built and shipped Blackbar, a privacy-first browser PDF/image redactor with bundled WASM OCR models for English, Russian, and Spanish.",
-      ach_infra_title: "Separate DevOps & SRE Track",
-      ach_infra_desc: "Kubernetes blueprints, Terraform AWS modules, observability suites, and CI/CD templates are maintained separately on qwertqaze102-prog.",
-      stack_title: "Tech Stack",
-      stack_fe: "Frontend",
-      stack_be: "Backend & Data",
-      stack_ops: "Runtime & Tooling",
-      contact_title: "Contact"
-    },
+  var copy = {
     ru: {
-      nav_projects: "Проекты",
-      nav_achievements: "Достижения",
-      nav_stack: "Стек",
-      nav_contact: "Контакты",
-      theme_light: "Светлая",
+      name: "Валентин Авдонин",
+      role: "Frontend & Backend разработчик",
       theme_dark: "Тёмная",
-      hero_eyebrow: "Full-Stack разработчик · Frontend и Backend",
-      hero_title: "Валентин Авдонин",
-      hero_lead: "Разрабатываю веб-приложения, клиентские браузерные инструменты, бэкенд API и компактные Linux-утилиты.",
-      cta_blackbar: "Открыть Blackbar",
-      cta_infra: "Infra / SRE профиль",
-      projects_title: "Избранные проекты",
-      badge_live: "Работает · Frontend",
-      badge_fe: "Frontend",
-      badge_be: "Backend API",
-      badge_backend: "Backend · Systems",
-      badge_shipped: "Выпущен",
-      blackbar_desc: "Браузерный инструмент для закрашивания PDF и изображений прямо на устройстве. Встроенный WASM OCR (eng/rus/spa), поиск с экранной клавиатурой EN/RU, тёмная/светлая темы и плоский экспорт без скрытого текста под плашками.",
-      devpulse_desc: "Канбан-доска на React 18 + TypeScript + Vite: живой поиск, фильтры по проектам и приоритету, EN/RU, тёмная/светлая темы, демо-режим на localStorage и интеграция с taskboard-api.",
-      taskboard_desc: "REST API на FastAPI + SQLAlchemy 2.0 + Pydantic v2 для проектов и задач: фильтры, поиск, пагинация, /healthz и /readyz, X-Request-ID, тесты pytest, Docker Compose с PostgreSQL 16 и CI.",
-      monitor_desc: "Лёгкий мониторинг Linux-процесса на Bash, systemd (oneshot/timer) и logrotate. Ловит перезапуски по starttime + boot_id, атомарно обновляет state, сохраняет реальный код выхода curl и покрыт автотестами с CI.",
-      link_app: "Открыть ↗",
-      link_source: "Исходники ↗",
-      ach_title: "Достижения и события",
-      ach_shipmas: "Собран и запущен Blackbar — браузерный редактор закрашивания PDF и изображений с локальными WASM-моделями OCR для EN/RU/ES.",
-      ach_infra_title: "Отдельный DevOps / SRE трек",
-      ach_infra_desc: "Kubernetes blueprint, модули Terraform для AWS, стеки наблюдаемости и шаблоны CI/CD ведутся отдельно на qwertqaze102-prog.",
-      stack_title: "Технологический стек",
-      stack_fe: "Frontend",
-      stack_be: "Backend и данные",
-      stack_ops: "Runtime и инструменты",
-      contact_title: "Контакты"
+      theme_light: "Светлая",
+      intro_p1: "Делаю веб-приложения, серверные API и небольшие браузерные утилиты. Основной стек — TypeScript, React, Python и PostgreSQL.",
+      intro_p2: "Предпочитаю простые, понятные решения без лишних зависимостей: чтобы код было легко читать, а сервис — спокойно поддерживать.",
+      work_heading: "Проекты",
+      blackbar_desc: "Закрашивание PDF и картинок прямо в браузере без загрузки файла на сервер. Встроенный OCR (RU/EN/ES), поиск и экспорт в плоскую картинку. Сделано для Merry Shipmas 2026.",
+      devpulse_desc: "Канбан-доска задач на React 18 и TypeScript: поиск, фильтры по проектам и приоритетам, RU/EN, тёмная и светлая темы. Работает автономно в localStorage или в паре с taskboard-api.",
+      taskboard_desc: "REST API для проектов и задач на FastAPI, SQLAlchemy 2.0 и Pydantic v2. Локально поднимается на SQLite, в Docker Compose — с PostgreSQL 16. Есть health-пробы, X-Request-ID и тесты pytest.",
+      monitor_desc: "Компактный скрипт мониторинга Linux-процесса через systemd timer и logrotate. Отслеживает перезапуски по /proc/<pid>/stat и boot_id, атомарно пишет state и логирует реальный код ответа curl.",
+      open_app: "Открыть",
+      source_code: "Код",
+      notes_link: "Описание",
+      stack_heading: "Инструменты",
+      ops_label: "Среда",
+      infra_prefix: "Инфраструктурные и DevOps-проекты вынесены на отдельный профиль — ",
+      links_heading: "Связь",
+      footer_copy: "© 2026 Валентин Авдонин",
+      footer_note: "Без трекеров и внешних CDN"
+    },
+    en: {
+      name: "Valentin Avdonin",
+      role: "Frontend & Backend Developer",
+      theme_dark: "Dark",
+      theme_light: "Light",
+      intro_p1: "I build web apps, backend APIs, and small browser utilities — mostly with TypeScript, React, Python, and PostgreSQL.",
+      intro_p2: "I prefer straightforward code with minimal dependencies so things stay readable and easy to maintain over time.",
+      work_heading: "Projects",
+      blackbar_desc: "Redact PDFs and images locally in the browser without uploading files. Built-in OCR (EN/RU/ES), search, and flat image export. Made for Merry Shipmas 2026.",
+      devpulse_desc: "Kanban task board in React 18 and TypeScript with search, project/priority filters, EN/RU switch, and light/dark themes. Runs offline with localStorage or connects to taskboard-api.",
+      taskboard_desc: "REST API for projects and tasks using FastAPI, SQLAlchemy 2.0, and Pydantic v2. Runs on SQLite locally or PostgreSQL 16 in Docker Compose, with health probes, X-Request-ID, and pytest.",
+      monitor_desc: "Minimal Bash + systemd timer script for watching a Linux process. Tracks restarts via /proc/<pid>/stat and boot_id, writes state atomically, and logs the real curl exit code.",
+      open_app: "Live",
+      source_code: "Code",
+      notes_link: "README (RU)",
+      stack_heading: "Tools",
+      ops_label: "Runtime",
+      infra_prefix: "Infrastructure and DevOps work lives on a separate profile — ",
+      links_heading: "Contact",
+      footer_copy: "© 2026 Valentin Avdonin",
+      footer_note: "No trackers, no external CDNs"
     }
   };
 
-  var themeBtn = document.getElementById("theme-toggle");
   var langBtn = document.getElementById("lang-toggle");
+  var themeBtn = document.getElementById("theme-toggle");
   var metaTheme = document.querySelector('meta[name="theme-color"]');
 
-  function getSaved(key, fallback) {
-    try {
-      return localStorage.getItem(key) || fallback;
-    } catch (e) {
-      return fallback;
-    }
+  function load(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
   }
 
-  function setSaved(key, value) {
-    try {
-      localStorage.setItem(key, value);
-    } catch (e) {}
+  function save(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
   }
 
-  var initialTheme = getSaved("va-theme", window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-  var initialLang = getSaved("va-lang", (navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en");
-  if (initialTheme !== "light" && initialTheme !== "dark") initialTheme = "dark";
-  if (initialLang !== "ru" && initialLang !== "en") initialLang = "en";
+  var lang = load("va-lang-v2", "ru");
+  if (lang !== "ru" && lang !== "en") lang = "ru";
 
-  function applyLang(lang) {
-    document.documentElement.lang = lang;
-    var table = dict[lang];
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n");
-      if (table[key]) el.textContent = table[key];
-    });
-    if (langBtn) langBtn.textContent = lang === "en" ? "RU" : "EN";
-    applyTheme(document.documentElement.dataset.theme || initialTheme);
-    setSaved("va-lang", lang);
-  }
+  var theme = load("va-theme-v2", "light");
+  if (theme !== "light" && theme !== "dark") theme = "light";
 
-  function applyTheme(theme) {
+  function renderTheme() {
     document.documentElement.dataset.theme = theme;
-    if (metaTheme) metaTheme.content = theme === "light" ? "#f6f6f3" : "#111214";
-    var lang = document.documentElement.lang === "ru" ? "ru" : "en";
-    if (themeBtn) {
-      themeBtn.textContent = theme === "light" ? dict[lang].theme_dark : dict[lang].theme_light;
-    }
-    setSaved("va-theme", theme);
+    if (metaTheme) metaTheme.content = theme === "dark" ? "#0f1115" : "#fafafa";
+    if (themeBtn) themeBtn.textContent = theme === "dark" ? copy[lang].theme_light : copy[lang].theme_dark;
+    save("va-theme-v2", theme);
   }
 
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-      applyTheme(next);
+  function renderLang() {
+    document.documentElement.lang = lang;
+    var t = copy[lang];
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (t[k]) el.textContent = t[k];
     });
+    var note = document.querySelector('[data-i18n="infra_note"]');
+    if (note) {
+      var link = document.createElement("a");
+      link.href = "https://github.com/qwertqaze102-prog/devops-portfolio-hub";
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "qwertqaze102-prog";
+      note.textContent = t.infra_prefix;
+      note.appendChild(link);
+      note.appendChild(document.createTextNode("."));
+    }
+    if (langBtn) langBtn.textContent = lang === "ru" ? "EN" : "RU";
+    renderTheme();
+    save("va-lang-v2", lang);
   }
 
   if (langBtn) {
     langBtn.addEventListener("click", function () {
-      var next = document.documentElement.lang === "ru" ? "en" : "ru";
-      applyLang(next);
+      lang = lang === "ru" ? "en" : "ru";
+      renderLang();
     });
   }
 
-  applyTheme(initialTheme);
-  applyLang(initialLang);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      theme = theme === "light" ? "dark" : "light";
+      renderTheme();
+    });
+  }
+
+  renderLang();
 })();
